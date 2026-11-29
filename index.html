@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Food Industries · Export Order Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+<style>
+:root{--bg:#f2f4f3;--ink:#1a2a31;--mut:#5d6d74;--line:#d3dbd9;--card:#fff;--acc:#0e6b6b;--ext:#a85a08;--extbg:#fbefdc;--int:#3b5566;--intbg:#e4ecf0;--ok:#2d7a3e;--bad:#b3261e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:10px 20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600;margin-right:auto}
+.tabs button{background:none;border:1px solid #5d7480;color:#fff;padding:6px 14px;cursor:pointer;font:inherit}
+.tabs button.on{background:#fff;color:var(--ink)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 52px)}
+aside{background:#e8edec;border-right:1px solid var(--line);padding:14px}
+aside select,aside button.new{width:100%;padding:7px;margin-bottom:8px;font:inherit}
+.st{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 8px;border:0;background:none;cursor:pointer;border-left:3px solid transparent}
+.st.cur{background:#fff;border-left-color:var(--acc);font-weight:600}
+.st small{display:block;color:var(--mut);font-weight:400}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.dot.done{background:var(--ok);border-color:var(--ok)}.dot.lock{border-style:dashed;opacity:.5}
+main{padding:22px 28px;max-width:960px}
+.bar{height:8px;background:var(--line);margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc)}
+h2{margin:0 0 2px;font-size:22px}
+.item{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:12px}
+.item.done{border-left:4px solid var(--ok)}
+.item h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;padding:1px 8px;font-weight:600}.tag.ext{background:var(--extbg);color:var(--ext)}.tag.int{background:var(--intbg);color:var(--int)}
+.note{color:var(--mut);margin:4px 0 8px;font-size:13px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+label{font-size:12px;color:var(--mut);display:block}
+input{width:100%;padding:6px 8px;border:1px solid #aab7b5;font:inherit;background:#fff}
+input:disabled{background:#f1f4f3;color:var(--ink)}
+.go{background:var(--acc);color:#fff;border:0;padding:8px 16px;cursor:pointer}
+.go:disabled{background:#9db5b5;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;margin-left:8px}
+.warn{background:#fdecea;border:1px solid #e5b1ac;padding:10px 14px;margin:0 0 14px;font-size:13px}
+.warn b{color:var(--bad)}.okmsg{background:#e6f3e8;border:1px solid #b5d8bb;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+/* wireframe */
+#wf{display:none;padding:22px;font-family:"Comic Sans MS","Segoe Print",cursive;background:#fff}
+#wf h2{font-family:inherit}.wfn{max-width:1100px;margin:0 auto}
+.scr{border:2px solid #333;margin:10px 0 28px;padding:12px;background:#fafafa}
+.cap{font-weight:bold;margin:20px 0 4px}
+.bx{border:2px dashed #777;padding:8px;margin:6px 0;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.gr{background:#ddd;border:1px solid #999;padding:4px 8px;display:inline-block;margin:2px}
+.x{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#fff 6px,#fff 12px)}
+.ann{color:#a33;font-size:13px}
+@media(max-width:760px){#app{grid-template-columns:1fr}aside{border-right:0}}
+@media print{header,aside,.nav,.go,.lnk{display:none}#app{display:block}}
+/* brand theme: Multi Food Industries red #C8202B, frozen-blue sidebar */
+:root{--acc:#C8202B;--ink:#2b2021;--bg:#f6f4f3;--line:#e3dad8;--mut:#75696b;--ext:#7a5200;--extbg:#ffefc2;--int:#46596a;--intbg:#e6edf2;--ok:#2b7a46}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+header{background:var(--acc);padding:8px 22px;box-shadow:0 2px 0 #8f1119}
+header h1{display:flex;align-items:baseline;gap:14px}
+header h1 small{font:500 13px "Segoe UI",sans-serif;opacity:.85;border-left:1px solid #ffffff80;padding-left:14px}
+.wm{font:italic 700 28px "Brush Script MT","Segoe Script","Lucida Handwriting",cursive;letter-spacing:.5px}
+.bdg{font-size:11px;font-weight:700;border:1px solid #fff;border-radius:3px;padding:2px 7px;letter-spacing:.4px}
+.tabs button{border-color:#ffffffa0;border-radius:4px}.tabs button.on{color:var(--acc);font-weight:600}
+aside{background:#e5eff4;border-right:1px solid #c9dbe3}
+.st{border-radius:0 8px 8px 0}.st.cur{box-shadow:0 1px 3px #0001}
+.st.cur .dot:not(.done){border-color:var(--acc)}
+.tagline{margin-top:22px;padding-top:12px;border-top:1px solid #c9dbe3;color:var(--int);font-size:13px;font-style:italic}
+.item{border-radius:8px;border-color:var(--line)}
+.item h3{font-size:16px}
+.own{font-size:12px;color:var(--mut)}
+.tag.ext{background:var(--extbg);color:var(--ext)}
+input{border-radius:5px;border-color:#c4b8b6}input:focus{border-color:var(--acc);outline:2px solid #c8202b30}
+.go{background:var(--acc);border-radius:5px;font-weight:600}.go:disabled{background:#e6bcbf}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:8px;margin-bottom:14px}
+.sum div{padding:10px 14px;border-right:1px solid var(--line)}.sum div:last-child{border:0}
+.sum small{display:block;color:var(--mut);font-size:12px}.sum b{font-size:15px;word-break:break-word}
+.wait{background:var(--extbg);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.wait button{margin:6px 6px 0 0;border:1px solid #d8b45a;background:#fff;border-radius:16px;padding:3px 12px;cursor:pointer}
+.wait button i{font-style:normal;color:var(--mut);margin-left:6px;font-size:12px}
+h2{font-size:24px;color:var(--acc)}
+.bar{border-radius:4px;overflow:hidden}
+.wm{font-family:"Kaushan Script","Brush Script MT","Segoe Script",cursive;font-style:normal;font-weight:400}
+button,input,select{min-height:36px}
+#nf{display:flex;gap:6px;margin-bottom:8px}#nf input{flex:1;min-width:0}#nf[hidden]{display:none}
+.rst{margin-top:10px;font-size:12px;min-height:0}
+.st{white-space:nowrap}
+@media(max-width:760px){
+main{padding:16px 14px}aside{padding:10px 12px}
+#stages{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}
+.st{flex:none;min-width:120px;border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+.st.cur{border-bottom-color:var(--acc)}.st small{display:none}
+.tagline,header h1 small{display:none}.nav{flex-wrap:wrap;gap:8px}
+.sum div{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<header><h1><span class="wm">Multi Food Industries</span><small>Export Order Desk</small></h1><span class="bdg">HALAL</span><span class="bdg">ISO 22000:2018</span>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Working UI</button><button id="t0" onclick="tab(0)">Wireframe</button></div></header>
+
+<div id="app"><aside>
+<select id="sel" onchange="pick(this.value)" aria-label="Order"></select>
+<button class="new" onclick="newOrder()">+ New order</button>
+<div id="nf" hidden><input id="nn" placeholder="PO · buyer · destination" aria-label="Order name" onkeydown="if(event.key=='Enter')addOrder()"><button class="go" onclick="addOrder()">Create</button></div>
+<div id="stages"></div><div class="tagline">Quick · Convenient · Delicious<br>Frozen foods from Karachi</div><button class="lnk rst" onclick="resetData(this)">Reset saved data</button></aside><main id="main"></main></div>
+
+<div id="wf"><div class="wfn">
+<h2>Low-fidelity wireframe</h2>
+<p>Derived from the handwritten process note and the shipment pack (PO V-10341, invoice MFI/2748/2026, container FSCU5745762, Karachi → Genoa). Dashed amber = needs something from outside. Grey = internal task.</p>
+
+<div class="cap">Screen 1 — Order workflow (main screen)</div>
+<div class="scr"><div class="row"><div class="bx">Order switcher ▾<br>[+ New order]<hr>
+<span class="gr">● 1 Order ✓</span><br><span class="gr">● 2 CBM &amp; planning ✓</span><br><span class="gr">● 3 Proforma ✓</span><br><span class="gr">● 4 Booking ✓</span><br><span class="gr">● 5 Production &amp; compliance</span><br><span class="gr">○ 6 Export documents</span><br><span class="gr">○ 7 Customs &amp; port</span><br><span class="gr">○ 8 Bill of lading</span><br><span class="gr">○ 9 Delivery</span><br><span class="ann">locked until previous stage done</span></div>
+<div style="flex:3"><div class="bx"><b>Stage title</b> ▓▓▓▓▓▓░░░░ 60%<br><span class="ann">⚠ Cross-check banner: mismatches between documents</span></div>
+<div class="bx"><b>Document card</b> [INTERNAL]<br>field [______] field [______] field [______]<br>[ Mark complete ]</div>
+<div class="bx" style="border-color:#a85a08"><b>Document card</b> [EXTERNAL – waiting on lab / line / agent / chamber]<br>ref no. [______] date [______] result [______]<br>[ Mark received ] <span class="ann">disabled until all details entered</span></div>
+<div class="bx" style="border-color:#a85a08"><b>Confirmation card</b> [BUYER / SHIPPER APPROVAL]<br>confirmed by [______] date [______]<br>[ Record confirmation ]</div>
+<div>[ ← Previous ] &nbsp; &nbsp; &nbsp; [ Next stage → ]</div></div></div></div>
+
+<div class="cap">Screen 2 — What each stage asks for</div>
+<div class="scr"><div class="row">
+<div class="bx">1 Order<br>• Buyer PO (ext)<br>• Buyer confirms order (conf)</div>
+<div class="bx">2 CBM &amp; planning<br>• CBM sheet<br>• Order sheet<br>• Container packing details</div>
+<div class="bx">3 Proforma<br>• Proforma invoice<br>• Buyer approves PI (conf)</div>
+<div class="bx">4 Booking<br>• Shipping line booking (ext)<br>• Booking receipt, cut-offs (ext)<br>• Reefer indemnity letter</div>
+<div class="bx">5 Production &amp; compliance<br>• Batch / BBE sheet<br>• Ingredient declaration<br>• Lab test report (ext)<br>• Phyto / inspection (ext)</div>
+<div class="bx">6 Export documents<br>• Commercial invoice<br>• Packing list<br>• KEPZ NOC (ext)<br>• Certificate of origin (ext)</div>
+<div class="bx">7 Customs &amp; port<br>• Goods declaration (agent)<br>• KEPZ gate pass (ext)<br>• Consignment note (agent)<br>• VGM undertaking</div>
+<div class="bx">8 Bill of lading<br>• Draft BL approved (conf)<br>• Final BL (ext)</div>
+<div class="bx">9 Delivery<br>• Arrival / ETA (ext)<br>• Docs released to buyer<br>• Buyer receipt (conf)</div></div></div>
+
+<div class="cap">Screen 3 — Cross-check (inside every stage)</div>
+<div class="scr"><div class="bx x">Gross weight: packing list 24,780 | VGM 24,780 | BL <b>24,590 ✗</b><br>Brand: batch sheet ApnaBaba | certificate of origin <b>Oummi ✗</b><br>Container no. | Invoice no. … <span class="ann">auto-compared from entered fields; green when all match</span></div></div>
+<p><b>Rules:</b> a stage unlocks only when the previous one is complete · external items need their reference details before they can be marked received · confirmations record who and when · data is saved in the browser.</p>
+</div></div>
+
+<script>
+const F=(k,l)=>[k,l];
+const S=[
+{n:'Order',items:[
+ ['po','Buyer purchase order','ext','Receive the PO from the buyer.',[F('no','PO number'),F('buyer','Buyer'),F('qty','Order qty (cartons)'),F('date','Date received')]],
+ ['oc','Order confirmation','conf','Buyer confirms the order terms.',[F('by','Confirmed by (buyer)'),F('date','Date')]]]},
+{n:'CBM & planning',items:[
+ ['cbm','CBM calculation','int','Compare container capacity with product quantity.',[F('cbm','Total CBM'),F('cont','Container type')]],
+ ['os','Order sheet','int','All products, quantities and descriptions.',[F('ord','Order no.'),F('qty','Total cartons')]],
+ ['pk','Container packing details (MFI-FRM-096)','int','Production confirms pcs per pack, packs per carton and ready qty.',[F('pcs','Pcs per pack'),F('ppc','Packs per carton'),F('rdy','Ready qty (cartons)')]]]},
+{n:'Proforma',items:[
+ ['pi','Proforma invoice','int','Weight, quality, quantity agreed with the buyer.',[F('no','PI number'),F('val','Value (US$)')]],
+ ['pa','Buyer approval of proforma','conf','Buyer signs off the proforma.',[F('by','Approved by'),F('date','Date')]]]},
+{n:'Booking',items:[
+ ['bk','Shipping line booking','ext','Book with the line (self or freight forwarder).',[F('no','Booking no.'),F('line','Shipping line'),F('ves','Vessel / voyage'),F('etd','ETD')]],
+ ['br','Booking receipt notice','ext','Confirm cut-offs and equipment from the line.',[F('eq','Equipment'),F('cut','VGM / port cut-off'),F('temp','Reefer temp set')]],
+ ['loi','Letter of indemnity (reefer)','int','Signed letter for reefer loading at the terminal.',[F('cont','Container no.'),F('temp','Temperature')]]]},
+{n:'Production & compliance',items:[
+ ['bt','Batch & best-before sheet','int','Batch, production and best-before dates.',[F('brand','Brand'),F('batch','Batch code'),F('prod','Production date'),F('bbe','Best before')]],
+ ['md','Manufacturer ingredient declaration','int','Ingredient list signed by a partner.',[F('by','Signed by'),F('date','Date')]],
+ ['lab','Lab test report (aflatoxin)','ext','From an accredited lab. EU limit is 4 µg/kg.',[F('no','Report no.'),F('res','Result'),F('date','Issue date')]],
+ ['ph','Phytosanitary / inspection report','ext','Issued by the inspecting authority.',[F('no','Certificate no.'),F('date','Date')]]]},
+{n:'Export documents',items:[
+ ['ci','Commercial invoice','int','Final invoice with FOB/CNF values.',[F('no','Invoice no.'),F('val','Value (US$)'),F('gw','Gross weight (kg)')]],
+ ['pl','Packing list','int','Net and gross weight per carton.',[F('ctn','Cartons'),F('nw','Net weight (kg)'),F('gw','Gross weight (kg)')]],
+ ['noc','KEPZ NOC','ext','Export permission from the zone authority.',[F('no','NOC no.'),F('date','Date')]],
+ ['coo','Certificate of origin','ext','Attested by the chamber of commerce.',[F('no','Certificate no.'),F('inv','Invoice no. on certificate'),F('brand','Brand on certificate')]]]},
+{n:'Customs & port',items:[
+ ['gd','Goods declaration (GD)','ext','Filed by the clearing agent.',[F('no','Machine / GD no.'),F('agent','Clearing agent')]],
+ ['gp','KEPZ export gate pass','ext','Removal permission for the container.',[F('no','Gate pass no.'),F('date','Date')]],
+ ['cn','Consignment note','ext','Agent note for the terminal.',[F('cont','Container no.'),F('seal','Seal no.')]],
+ ['vgm','VGM undertaking','int','Verified gross mass for the line and terminal.',[F('cargo','Cargo weight (kg)'),F('tare','Tare (kg)'),F('vgm','VGM (kg)')]]]},
+{n:'Bill of lading',items:[
+ ['bd','Draft bill of lading approval','conf','Shipper checks the draft before the line issues the final.',[F('by','Approved by'),F('date','Date'),F('gw','Gross weight on BL (kg)'),F('brand','Brand on BL'),F('cont','Container on BL')]],
+ ['bl','Final bill of lading','ext','Original issued by the line.',[F('no','B/L no.'),F('date','Date on board')]]]},
+{n:'Delivery',items:[
+ ['eta','Arrival / ETA update','ext','Track the vessel to the port of discharge.',[F('eta','ETA at port'),F('ref','Tracking ref')]],
+ ['rel','Documents released to buyer','int','Courier or bank release of originals.',[F('ref','Courier / bank ref'),F('date','Date sent')]],
+ ['rc','Buyer receipt confirmation','conf','Buyer confirms goods received in good order.',[F('by','Received by'),F('date','Date')]]]}];
+const CK=[['Gross weight (kg)',['pl.gw','ci.gw','vgm.cargo','bd.gw']],['Brand',['bt.brand','coo.brand','bd.brand']],['Container no.',['loi.cont','cn.cont','bd.cont']],['Invoice no.',['ci.no','coo.inv']]];
+const demo=()=>({id:'d',name:'V-10341 · ApnaBaba · Genoa',d:{
+po:{v:{no:'4500090004',buyer:'Fresh Tropical SRL',qty:'2450',date:'2026-11-03'},ok:1},
+oc:{v:{by:'Fresh Tropical SRL',date:'2026-11-03'},ok:1},
+cbm:{v:{cbm:'67',cont:'40HC reefer'},ok:1},os:{v:{ord:'V-10341',qty:'2450'},ok:1},pk:{v:{pcs:'20',ppc:'6',rdy:'2450'},ok:1},
+pi:{v:{no:'PI-2026-118',val:'25416.30'},ok:1},pa:{v:{by:'Fresh Tropical SRL',date:'2026-11-04'},ok:1},
+bk:{v:{no:'KHIG38873400',line:'ONE',ves:'HMM Clover 004W',etd:'2026-11-09'},ok:1},br:{v:{eq:'40H Reefer',cut:'2026-11-07 17:00',temp:'-18°C'},ok:1},loi:{v:{cont:'FSCU5745762',temp:'-18°C'},ok:1},
+bt:{v:{brand:'ApnaBaba',batch:'OV3-23018',prod:'2026-10-31',bbe:'2028-11-15'},ok:1},md:{v:{by:'Arshad Arif',date:'2026-11-13'},ok:1},
+lab:{v:{no:'ILD/ATR-2026-47546',res:'Not detected',date:'2026-07-02'},ok:1},ph:{v:{no:'MFI/2648/2026',date:'2026-11-05'},ok:1},
+ci:{v:{no:'MFI/2748/2026',val:'25416.30',gw:'24780'},ok:1},pl:{v:{ctn:'2450',nw:'23520',gw:'24780'},ok:1},noc:{v:{no:'KEPZ-N-EXA-AT70024-574534-2026',date:'2026-11-04'},ok:1},
+coo:{v:{no:'904795',inv:'MFI/2748/2026',brand:'Oummi'},ok:1},
+gd:{v:{no:'PQZE-EX-11502',agent:'J Habib Agency'},ok:1},gp:{v:{no:'696076',date:'2026-11-06'},ok:1},cn:{v:{cont:'FSCU5745762',seal:''},ok:0},
+vgm:{v:{cargo:'24780',tare:'4610',vgm:'29390'},ok:1},
+bd:{v:{by:'',date:'',gw:'24590',brand:'ApnaBaba',cont:'FSCU5745762'},ok:0}}});
+let st,cur=0;const $=s=>document.querySelector(s);
+try{st=JSON.parse(localStorage.getItem('eod2')||'null')}catch(e){}
+if(!st)st={sel:'d',orders:[demo()]};
+const save=()=>{try{localStorage.setItem('eod2',JSON.stringify(st))}catch(e){}};
+const O=()=>st.orders.find(o=>o.id==st.sel);
+const it=(o,id)=>o.d[id]||(o.d[id]={v:{},ok:0});
+const sdone=(o,i)=>S[i].items.every(x=>it(o,x[0]).ok);
+const open=o=>{let i=0;while(i<S.length&&sdone(o,i))i++;return Math.min(i,S.length-1)};
+const unlocked=(o,i)=>S.slice(0,i).every((_,j)=>sdone(o,j));
+function pick(id){st.sel=id;cur=open(O());save();draw()}
+function newOrder(){$('#nf').hidden=false;$('#nn').focus()}
+function addOrder(){const n=$('#nn').value.trim();if(!n)return;const o={id:'o'+Date.now(),name:n,d:{}};st.orders.push(o);$('#nn').value='';$('#nf').hidden=true;pick(o.id)}
+function resetData(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Click again to clear all orders';setTimeout(()=>{delete b.dataset.c;b.textContent='Reset saved data'},4000);return}try{localStorage.removeItem('eod2')}catch(e){}location.reload()}
+function tab(w){$('#app').style.display=w?'grid':'none';$('#wf').style.display=w?'none':'block';$('#t1').className=w?'on':'';$('#t0').className=w?'':'on'}
+let mdBtn=0;document.addEventListener('mousedown',e=>{mdBtn=!!e.target.closest('button')});document.addEventListener('click',()=>{mdBtn=0});
+function set(id,k,v){const o=O();it(o,id).v[k]=v;save();
+const x=S[cur].items.find(i=>i[0]==id),el=document.getElementById(id+k),b=el&&el.closest('.item').querySelector('.go');
+if(b&&x)b.disabled=!x[4].every(f=>(it(o,id).v[f[0]]||'').trim());
+setTimeout(()=>{if(mdBtn)return;const a=document.activeElement&&document.activeElement.id;draw();const e=a&&document.getElementById(a);if(e){e.focus();try{e.select()}catch(z){}}},0)}
+function mark(id,ok){it(O(),id).ok=ok;save();const o=O();if(ok&&sdone(o,cur)&&cur<S.length-1)cur++;draw()}
+function checks(o){const bad=[];CK.forEach(([n,ks])=>{const vals=ks.map(k=>{const[a,b]=k.split('.');return[k,(o.d[a]&&o.d[a].v[b]||'').trim()]}).filter(x=>x[1]);if(new Set(vals.map(x=>x[1].toLowerCase())).size>1)bad.push(n+': '+vals.map(x=>x[0]+' = '+x[1]).join(' | '))});return bad}
+const OWN={po:'buyer',oc:'buyer',pa:'buyer',bk:'shipping line',br:'shipping line',lab:'lab',ph:'inspection authority',noc:'KEPZ',coo:'chamber of commerce',gd:'clearing agent',gp:'KEPZ',cn:'clearing agent',bd:'shipper / line',bl:'shipping line',eta:'shipping line',rc:'buyer'};
+function summary(o){const g=(a,b)=>(o.d[a]&&o.d[a].v[b])||'—';
+const cells=[['Buyer',g('po','buyer')],['PO',g('po','no')],['Container',g('loi','cont')],['Vessel',g('bk','ves')],['ETD',g('bk','etd')],['Value (US$)',g('ci','val')]];
+const w=[];S.forEach((s,i)=>{if(unlocked(o,i))s.items.forEach(x=>{if(x[2]!='int'&&!it(o,x[0]).ok)w.push([i,x[1]])})});
+return`<div class="sum">${cells.map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div>`+(w.length?`<div class="wait"><b>Waiting on others (${w.length})</b><br>${w.slice(0,6).map(x=>`<button onclick="cur=${x[0]};draw()">${x[1]}<i>${S[x[0]].n}</i></button>`).join('')}${w.length>6?' +'+(w.length-6)+' more':''}</div>`:'')}
+function draw(){const o=O();$('#sel').innerHTML=st.orders.map(x=>`<option value="${x.id}" ${x.id==st.sel?'selected':''}>${x.name}</option>`).join('');
+ $('#stages').innerHTML=S.map((s,i)=>{const d=sdone(o,i),u=unlocked(o,i),n=s.items.filter(x=>it(o,x[0]).ok).length;
+  return`<button class="st ${i==cur?'cur':''}" ${u?'':'disabled'} onclick="cur=${i};draw()"><span class="dot ${d?'done':u?'':'lock'}">${d?'✓':''}</span><span>${s.n}<small>${n}/${s.items.length} documents</small></span></button>`}).join('');
+ const s=S[cur],all=S.reduce((a,x)=>a+x.items.length,0),dn=S.reduce((a,x)=>a+x.items.filter(y=>it(o,y[0]).ok).length,0);
+ const bad=checks(o);
+ let h=summary(o)+`<h2>${s.n}</h2><div class="note">${dn} of ${all} documents complete for this order</div><div class="bar"><i style="width:${dn/all*100}%"></i></div>`;
+ h+=bad.length?`<div class="warn"><b>${bad.length} mismatch${bad.length>1?'es':''} across documents</b> – correct the source document before shipping.<br>${bad.map(b=>'• '+b).join('<br>')}</div>`:(dn?'<div class="okmsg">No mismatches found in the details entered so far.</div>':'');
+ h+=s.items.map(x=>{const[id,name,ty,hint,fs]=x,r=it(o,id),full=fs.every(f=>(r.v[f[0]]||'').trim()||(id=='cn'&&f[0]=='seal')&&0||(r.v[f[0]]||'').trim());
+  const tag=ty=='int'?'<span class="tag int">Internal</span>':`<span class="tag ext">${ty=='conf'?'Needs confirmation':'External'}</span>`;
+  const lbl=ty=='int'?'Mark complete':ty=='conf'?'Record confirmation':'Mark received';
+  return`<div class="item ${r.ok?'done':''}"><h3>${name} ${tag}${OWN[id]?`<span class="own">from ${OWN[id]}</span>`:''}${r.ok?' <span style="color:var(--ok)">✓ done</span>':''}</h3><div class="note">${hint}</div><div class="fields">${fs.map(f=>`<div><label for="${id}${f[0]}">${f[1]}</label><input type="${/date|ETD|ETA|best before/i.test(f[1])?'date':'text'}" id="${id}${f[0]}" value="${(r.v[f[0]]||'').replace(/"/g,'&quot;')}" ${r.ok?'disabled':''} onchange="set('${id}','${f[0]}',this.value)"></div>`).join('')}</div>${r.ok?`<button class="lnk" onclick="mark('${id}',0)">Reopen</button>`:`<button class="go" ${full?'':'disabled'} onclick="mark('${id}',1)">${lbl}</button>${full?'':'<span class="note"> Fill every field to continue</span>'}`}</div>`}).join('');
+ h+=`<div class="nav"><button class="lnk" ${cur?'':'disabled'} onclick="cur--;draw()">← Previous stage</button><span><button class="lnk" onclick="print()">Print summary</button>${cur<S.length-1&&sdone(o,cur)?'<button class="go" onclick="cur++;draw()">Next stage →</button>':''}</span></div>`;
+ $('#main').innerHTML=h}
+cur=open(O());draw();
+</script></body></html>
